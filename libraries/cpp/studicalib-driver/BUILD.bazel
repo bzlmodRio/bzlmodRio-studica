@@ -1,0 +1,31 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+alias(
+    name = "studicalib-driver",
+    actual = ":shared",
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "shared",
+    linkstatic = 1,
+    visibility = ["//visibility:public"],
+    deps = [
+        "@bzlmodrio-allwpilib//libraries/cpp/hal:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/wpimath:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/wpinet:shared",
+        "@bzlmodrio-studica//private/cpp/StudicaLib-driver:shared",
+    ],
+)
+
+cc_library(
+    name = "jni",
+    visibility = ["//visibility:public"],
+    deps = select({
+        "//conditions:default": [
+            "//private/cpp/StudicaLib-driver:shared",
+            "@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared",
+        ],
+    }),
+)

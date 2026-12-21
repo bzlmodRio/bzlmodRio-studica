@@ -1,5 +1,5 @@
 
-#include <AHRSDriver.h>
+#include <studica/driver/NavxDriver.h>
 
 #include <iostream>
 

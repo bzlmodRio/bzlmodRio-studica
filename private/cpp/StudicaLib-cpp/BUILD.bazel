@@ -1,0 +1,56 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+alias(
+    name = "header_files",
+    actual = "@bazelrio_com_studica_frc_studicalib-cpp_headers//:header_files",
+    visibility = ["@bzlmodrio-studica//:__subpackages__"],
+)
+
+cc_library(
+    name = "shared_interface",
+    srcs = select({
+        "@wpilib_toolchains//conditions:windows_x86_64": ["@bazelrio_com_studica_frc_studicalib-cpp_windowsx86-64//:shared_interface"],
+    }),
+    linkstatic = True,
+    tags = ["manual"],
+    visibility = ["@bzlmodrio-studica//:__subpackages__"],
+    deps = ["@bazelrio_com_studica_frc_studicalib-cpp_headers//:headers"],
+)
+
+filegroup(
+    name = "shared_raw",
+    srcs = select({
+        "@wpilib_toolchains//conditions:linux_x86_64": ["@bazelrio_com_studica_frc_studicalib-cpp_linuxx86-64//:shared"],
+        "@wpilib_toolchains//conditions:osx": ["@bazelrio_com_studica_frc_studicalib-cpp_osxuniversal//:shared"],
+        "@wpilib_toolchains//conditions:windows_x86_64": ["@bazelrio_com_studica_frc_studicalib-cpp_windowsx86-64//:shared"],
+        "@wpilib_toolchains//constraints/is_systemcore:systemcore": ["@bazelrio_com_studica_frc_studicalib-cpp_linuxsystemcore//:shared"],
+        "@wpilib_toolchains//constraints/is_trixie64:trixie64": ["@bazelrio_com_studica_frc_studicalib-cpp_linuxarm64//:shared"],
+        "//conditions:default": [],
+    }),
+    visibility = ["@bzlmodrio-studica//:__subpackages__"],
+)
+
+cc_library(
+    name = "shared",
+    srcs = [":shared_raw"],
+    visibility = ["@bzlmodrio-studica//:__subpackages__"],
+    deps = [] + select({
+        "@wpilib_toolchains//conditions:windows_arm64": [":shared_interface"],
+        "@wpilib_toolchains//conditions:windows_x86_64": [":shared_interface"],
+        "//conditions:default": [],
+    }) + ["@bazelrio_com_studica_frc_studicalib-cpp_headers//:headers"],
+    alwayslink = 1,
+)
+
+cc_library(
+    name = "static",
+    linkstatic = 1,
+    visibility = ["@bzlmodrio-studica//:__subpackages__"],
+    deps = ["@bazelrio_com_studica_frc_studicalib-cpp_headers//:headers"] + select({
+        "@wpilib_toolchains//conditions:linux_x86_64": ["@bazelrio_com_studica_frc_studicalib-cpp_linuxx86-64static//:static_libs"],
+        "@wpilib_toolchains//conditions:osx": ["@bazelrio_com_studica_frc_studicalib-cpp_osxuniversalstatic//:static_libs"],
+        "@wpilib_toolchains//conditions:windows_x86_64": ["@bazelrio_com_studica_frc_studicalib-cpp_windowsx86-64static//:static_libs"],
+        "@wpilib_toolchains//constraints/is_systemcore:systemcore": ["@bazelrio_com_studica_frc_studicalib-cpp_linuxsystemcorestatic//:static_libs"],
+        "@wpilib_toolchains//constraints/is_trixie64:trixie64": ["@bazelrio_com_studica_frc_studicalib-cpp_linuxarm64static//:static_libs"],
+    }),
+)

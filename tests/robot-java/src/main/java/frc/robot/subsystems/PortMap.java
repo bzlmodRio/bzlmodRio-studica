@@ -21,4 +21,7 @@ class PortMap {
 
   // Analog In
   public static final int kElevatorPot = 1;
+
+  // CAN
+  public static final int kNavxCanId = 0;
 }

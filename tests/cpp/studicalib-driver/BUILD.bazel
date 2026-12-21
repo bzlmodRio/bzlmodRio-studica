@@ -5,7 +5,7 @@ cc_binary(
     name = "main",
     srcs = ["main.cpp"],
     tags = ["no-sandbox"],
-    deps = ["@bzlmodrio-studica//libraries/cpp/studica-driver"],
+    deps = ["@bzlmodrio-studica//libraries/cpp/studicalib-driver"],
 )
 
 cc_test(
@@ -16,9 +16,9 @@ cc_test(
         "no-sandbox",
     ],
     deps = [
-        "@bzlmodrio-studica//libraries/cpp/studica-driver",
+        "@bzlmodrio-studica//libraries/cpp/studicalib-driver",
         "@googletest//:gtest_main",
     ],
 )
 
-cc_styleguide(name = "studica-driver")
+cc_styleguide(name = "studicalib-driver")

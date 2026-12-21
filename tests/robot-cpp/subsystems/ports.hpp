@@ -23,4 +23,7 @@ static constexpr int kElevatorEncoderPortB        = 8;
 // Analog In
 static constexpr int kElevatorPot  = 1;
 
+// CAN
+static constexpr int kNavxCanId  = 0;
+
 // clang-format on

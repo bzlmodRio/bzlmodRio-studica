@@ -3,12 +3,13 @@
 #include <iostream>
 #include <thread>
 
-#include "studica/AHRS.h"
+#include "studica/Navx.hpp"
 
 int main() {
   std::cout << "Hello World" << std::endl;
 
-  studica::AHRS imu{studica::AHRS::kMXP_SPI};
+  studica::Navx imu{0};
+  std::cout << "Connected: " << imu.IsConnected() << std::endl;
 
   std::cout << "Running  some loops" << std::endl;
   for (int i = 0; i < 500; ++i) {

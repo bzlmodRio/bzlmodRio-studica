@@ -25,203 +25,189 @@ cc_library_sources = """filegroup(
 def __setup_bzlmodrio_studica_cpp_dependencies(mctx):
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_headers",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-headers.zip",
-        sha256 = "dcdc988f966815f31ad1c190e6dd52192f9ae8f8b9bc2c77529fd065156d8148",
+        "bazelrio_com_studica_frc_studicalib-cpp_headers",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-cpp/2027.0.0-alpha-1/StudicaLib-cpp-2027.0.0-alpha-1-headers.zip",
+        sha256 = "10947847d15946ea641266b7e1e186db413f33befb5f2958cfb2f385132439d0",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_windowsx86-64",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-windowsx86-64.zip",
-        sha256 = "f5d31621fbc82ff0b981e382a06a1b068128091e1cd3fcc291899394b7f5e98e",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:shared.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-cpp_windowsx86-64",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-cpp/2027.0.0-alpha-1/StudicaLib-cpp-2027.0.0-alpha-1-windowsx86-64.zip",
+        sha256 = "082927a2837473d10755d1d0e700cbdcbc3f48c1ceb249146a877f7e2c851915",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-cpp:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_windowsx86-64static",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-windowsx86-64static.zip",
-        sha256 = "787f9b733672a688ad011f66edfaf87835f22cde1fdbcb8aa0b5a743691d4452",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:static.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-cpp_windowsx86-64static",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-cpp/2027.0.0-alpha-1/StudicaLib-cpp-2027.0.0-alpha-1-windowsx86-64static.zip",
+        sha256 = "efd0a5261b182aa2bcd4a52d7e051928da208bbe1e965d3055ad55e149bc1604",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-cpp:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_linuxarm64",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-linuxarm64.zip",
-        sha256 = "d1ee6e46d969a519059a1f2599e375394b303391111410f41e97bb13a85f1bbe",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:shared.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-cpp_linuxarm64",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-cpp/2027.0.0-alpha-1/StudicaLib-cpp-2027.0.0-alpha-1-linuxarm64.zip",
+        sha256 = "409e4fe4ca9095d89720e9d081c4faea1733f3b199cf5acb482331690cb8ff51",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-cpp:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_linuxarm64static",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-linuxarm64static.zip",
-        sha256 = "cf1d1fb558afdc2f15f3537e0fcf646b1595d56948c20b911927d29368987236",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:static.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-cpp_linuxarm64static",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-cpp/2027.0.0-alpha-1/StudicaLib-cpp-2027.0.0-alpha-1-linuxarm64static.zip",
+        sha256 = "aa951b5676070fd5cc954b1106a43d13c3bc1a77d33265e5d8c1c4019a268d19",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-cpp:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_linuxx86-64",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-linuxx86-64.zip",
-        sha256 = "aa026772a4a669532fae8e3a0e9cca99edcdce12288e70c4f95f4d19160f7db3",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:shared.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-cpp_linuxx86-64",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-cpp/2027.0.0-alpha-1/StudicaLib-cpp-2027.0.0-alpha-1-linuxx86-64.zip",
+        sha256 = "9f5b704053dcc97b438dc6a0e56cea0426d9eb8ecf37f42b2b49a2fa8574ff71",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-cpp:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_linuxx86-64static",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-linuxx86-64static.zip",
-        sha256 = "15cadaa53b0bc61444b6dbeab27a873242d416a9e22c41607dcf656b3824a844",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:static.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-cpp_linuxx86-64static",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-cpp/2027.0.0-alpha-1/StudicaLib-cpp-2027.0.0-alpha-1-linuxx86-64static.zip",
+        sha256 = "adaae7136bddba4cd45cb6a8dcb1e6bf1da4d327e7fb9b134d985e47d8738802",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-cpp:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_linuxathena",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-linuxathena.zip",
-        sha256 = "81533bc75e93a967bdb39b502ae35cfb9ece62b3ab2cb9e7935b659e58a94c5b",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:shared.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-cpp_linuxsystemcore",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-cpp/2027.0.0-alpha-1/StudicaLib-cpp-2027.0.0-alpha-1-linuxsystemcore.zip",
+        sha256 = "825beaff93b4e08b7c13628223527a0dc05339e7a38ccb3b7149c8b5be7ce3a9",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-cpp:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_linuxathenastatic",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-linuxathenastatic.zip",
-        sha256 = "8024ee13f20fdbb59c8edcef8a0cc9dda05a8ba85d0888b6d437ea489809dcf2",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:static.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-cpp_linuxsystemcorestatic",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-cpp/2027.0.0-alpha-1/StudicaLib-cpp-2027.0.0-alpha-1-linuxsystemcorestatic.zip",
+        sha256 = "b6f515c99cf6a64ba519df9ee7fd0d1a6564dda7ca42559e8502bf27a6463b1c",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-cpp:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_linuxarm32",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-linuxarm32.zip",
-        sha256 = "0a9d8bdb5c3cbe048e8ac1aab6e3fb8cd5ae19d159ee68ae5174653c7235faea",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_linuxarm32static",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-linuxarm32static.zip",
-        sha256 = "22d019f1081cdaaa3579395e4fe34b76acaef0122c4b48d2ac02f120ee008961",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_osxuniversal",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-osxuniversal.zip",
-        sha256 = "fad0000b6581ce2857b0761845df1ccef9fcd759b1d616b0846d00cf2a8de2f2",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:shared.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-cpp_osxuniversal",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-cpp/2027.0.0-alpha-1/StudicaLib-cpp-2027.0.0-alpha-1-osxuniversal.zip",
+        sha256 = "cbb5511c144903d3b09f50766611f92f9d17d4399e846f56e1fe95fc4277b1af",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-cpp:shared.BUILD.bazel",
         patch_cmds = [
-            "install_name_tool -id @rpath/libStudica.dylib osx/universal/shared/libStudica.dylib",
-            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libStudica.dylib",
-            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libStudica.dylib",
-            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libStudica.dylib",
+            "install_name_tool -id @rpath/libStudicaLib.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libStudicaLibDriver.dylib @rpath/libStudicaLibDriver.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libdrivers.dylib @rpath/libdrivers.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libfields.dylib @rpath/libfields.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libwpilibc.dylib @rpath/libwpilibc.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libStudicaLib.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libStudicaLib.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-cpp_osxuniversalstatic",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-cpp/2026.0.0/Studica-cpp-2026.0.0-osxuniversalstatic.zip",
-        sha256 = "1398511ba5703e5db87a88f7187c879b1e55395925eb9bb34d777629b00d730b",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-cpp:static.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-cpp_osxuniversalstatic",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-cpp/2027.0.0-alpha-1/StudicaLib-cpp-2027.0.0-alpha-1-osxuniversalstatic.zip",
+        sha256 = "0497629ff34cc51e1fc14a3dfaa57a1f47a1b99d3ffe4d9cc1d35d3916af68ad",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-cpp:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-driver_headers",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-headers.zip",
-        sha256 = "33d76913d51dbe3ab80c63cb1874dd05ef2270abc7b1da9543c169bc5cad5767",
+        "bazelrio_com_studica_frc_studicalib-driver_headers",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-driver/2027.0.0-alpha-1/StudicaLib-driver-2027.0.0-alpha-1-headers.zip",
+        sha256 = "0200720910c1be197914f7a87481454d49e3586446e3cd0f7bb92cf67815081e",
         build_file_content = cc_library_headers,
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-driver_windowsx86-64",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-windowsx86-64.zip",
-        sha256 = "4c49560846798069c226d00bcf6ed3c4e72bce796ff5a3ee7df0121bb2acfa97",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:shared.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-driver_windowsx86-64",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-driver/2027.0.0-alpha-1/StudicaLib-driver-2027.0.0-alpha-1-windowsx86-64.zip",
+        sha256 = "09693ff31bed55de77dac951257e929373ef8c1217641bc5de82ced81956f11e",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-driver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-driver_windowsx86-64static",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-windowsx86-64static.zip",
-        sha256 = "784739e5b7396bea53713d5879e60342dafbdca23a9212e4e746508da3c548c4",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:static.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-driver_windowsx86-64static",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-driver/2027.0.0-alpha-1/StudicaLib-driver-2027.0.0-alpha-1-windowsx86-64static.zip",
+        sha256 = "5700e0b329012a9505b14c2ea567c6a073efbf2799bb56e6f56ba397caa5c998",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-driver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-driver_linuxarm64",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-linuxarm64.zip",
-        sha256 = "471b89b00d287fca55da06ae916ebf317c5954efb48b071e4157d9f294f8f926",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:shared.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-driver_linuxarm64",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-driver/2027.0.0-alpha-1/StudicaLib-driver-2027.0.0-alpha-1-linuxarm64.zip",
+        sha256 = "a2bdba0f2110db995fa0bd11cf60cb6cff938347f1f81aaba12a3f160773056c",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-driver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-driver_linuxarm64static",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-linuxarm64static.zip",
-        sha256 = "009aba273e5224272bfcbdb5d5184dc8c59e7a9f0b0ad79b88b5bd43d214981c",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:static.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-driver_linuxarm64static",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-driver/2027.0.0-alpha-1/StudicaLib-driver-2027.0.0-alpha-1-linuxarm64static.zip",
+        sha256 = "01a8827d7e0c8000bc9d3ab342a13e80b135b9e2ba28a4a20561ff602740c27f",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-driver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-driver_linuxx86-64",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-linuxx86-64.zip",
-        sha256 = "ce886e57bd3f8aa1c52a1438bef5495662ce49c61b999d316074e660c4110775",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:shared.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-driver_linuxx86-64",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-driver/2027.0.0-alpha-1/StudicaLib-driver-2027.0.0-alpha-1-linuxx86-64.zip",
+        sha256 = "cfd9615f7b0a36a1e84b01cec69510616b84d5d146f99835c4f8fa3dc9fb40e1",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-driver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-driver_linuxx86-64static",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-linuxx86-64static.zip",
-        sha256 = "c37f83689f4bc90d7198a4c37fd2d798a287b6db2de0aafc391bf6b6e0389385",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:static.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-driver_linuxx86-64static",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-driver/2027.0.0-alpha-1/StudicaLib-driver-2027.0.0-alpha-1-linuxx86-64static.zip",
+        sha256 = "608da66970bfc0026886284e9d081b549d2c4bb6bbcb0d7b1ce621529ee92676",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-driver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-driver_linuxathena",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-linuxathena.zip",
-        sha256 = "b9ab7b0552ba00e192e5cc80a1468cc8f480bf46383289076092f489503e1499",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:shared.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-driver_linuxsystemcore",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-driver/2027.0.0-alpha-1/StudicaLib-driver-2027.0.0-alpha-1-linuxsystemcore.zip",
+        sha256 = "3df97d87c838de6feb6d83fe160ea54ce3a38ffcafd21e612c69e72129d0a651",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-driver:shared.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-driver_linuxathenastatic",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-linuxathenastatic.zip",
-        sha256 = "54c70c9ae4184e34378c389c97c09b87ef03e131f4262fb3cc0e463f222bc100",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:static.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-driver_linuxsystemcorestatic",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-driver/2027.0.0-alpha-1/StudicaLib-driver-2027.0.0-alpha-1-linuxsystemcorestatic.zip",
+        sha256 = "fa553b385b74ddf5e4bf75c4e402a65594a6f856b2a36d93d9ace5dda6cca475",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-driver:static.BUILD.bazel",
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-driver_linuxarm32",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-linuxarm32.zip",
-        sha256 = "7690dfe773094868d2880fecb99ab783d9dfbbb7deeee22e683fe196f213357a",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:shared.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_com_studica_frc_studica-driver_linuxarm32static",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-linuxarm32static.zip",
-        sha256 = "b417a6022345faf768db5b8e40e6ea878ba0a7d6a10aeb7b5c8e432908bdc10c",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:static.BUILD.bazel",
-    )
-    maybe(
-        http_archive,
-        "bazelrio_com_studica_frc_studica-driver_osxuniversal",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-osxuniversal.zip",
-        sha256 = "b1c07220b63bd83dca3f5c1b0ae3a8850de39ff9af79e7b413c69593bd9fb33f",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:shared.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-driver_osxuniversal",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-driver/2027.0.0-alpha-1/StudicaLib-driver-2027.0.0-alpha-1-osxuniversal.zip",
+        sha256 = "8983db8a7a4092e80ec7bdf8bfd34325fa9369519734abf0802bcb65ec5b6a59",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-driver:shared.BUILD.bazel",
         patch_cmds = [
-            "install_name_tool -id @rpath/libStudicaDriver.dylib osx/universal/shared/libStudicaDriver.dylib",
-            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libStudicaDriver.dylib",
-            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libStudicaDriver.dylib",
-            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libStudicaDriver.dylib",
-            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libStudicaDriver.dylib",
+            "install_name_tool -id @rpath/libStudicaLibDriver.dylib osx/universal/shared/libStudicaLibDriver.dylib",
+            "install_name_tool -change libdatalog.dylib @rpath/libdatalog.dylib osx/universal/shared/libStudicaLibDriver.dylib",
+            "install_name_tool -change libntcore.dylib @rpath/libntcore.dylib osx/universal/shared/libStudicaLibDriver.dylib",
+            "install_name_tool -change libtelemetry.dylib @rpath/libtelemetry.dylib osx/universal/shared/libStudicaLibDriver.dylib",
+            "install_name_tool -change libtunables.dylib @rpath/libtunables.dylib osx/universal/shared/libStudicaLibDriver.dylib",
+            "install_name_tool -change libwpiHal.dylib @rpath/libwpiHal.dylib osx/universal/shared/libStudicaLibDriver.dylib",
+            "install_name_tool -change libwpimath.dylib @rpath/libwpimath.dylib osx/universal/shared/libStudicaLibDriver.dylib",
+            "install_name_tool -change libwpinet.dylib @rpath/libwpinet.dylib osx/universal/shared/libStudicaLibDriver.dylib",
+            "install_name_tool -change libwpiutil.dylib @rpath/libwpiutil.dylib osx/universal/shared/libStudicaLibDriver.dylib",
         ],
     )
     maybe(
         http_archive,
-        "bazelrio_com_studica_frc_studica-driver_osxuniversalstatic",
-        url = "https://dev.studica.com/maven/release/2026/com/studica/frc/Studica-driver/2026.0.0/Studica-driver-2026.0.0-osxuniversalstatic.zip",
-        sha256 = "2f8a111ce66c4ffe1f3282171b3b4e753af1d9e0c9e353656e4fb0c43b719e76",
-        build_file = "@bzlmodrio-studica//private/cpp/Studica-driver:static.BUILD.bazel",
+        "bazelrio_com_studica_frc_studicalib-driver_osxuniversalstatic",
+        url = "https://dev.studica.com/maven/release/2027/com/studica/frc/StudicaLib-driver/2027.0.0-alpha-1/StudicaLib-driver-2027.0.0-alpha-1-osxuniversalstatic.zip",
+        sha256 = "85722857c9a46b6f0c6c39abb70660e2ea819c4447eb17dfbde8bfddcec022df",
+        build_file = "@bzlmodrio-studica//private/cpp/StudicaLib-driver:static.BUILD.bazel",
     )
 
-def setup_legacy_bzlmodrio_studica_cpp_dependencies():
-    __setup_bzlmodrio_studica_cpp_dependencies(None)
+    return mctx.extension_metadata(
+        reproducible = True,
+    )
 
-setup_bzlmodrio_studica_cpp_dependencies = module_extension(
+deps = module_extension(
     __setup_bzlmodrio_studica_cpp_dependencies,
 )
