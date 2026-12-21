@@ -1,0 +1,21 @@
+load("@rules_cc//cc:defs.bzl", "cc_library")
+
+alias(
+    name = "studicalib-cpp",
+    actual = ":shared",
+    visibility = ["//visibility:public"],
+)
+
+cc_library(
+    name = "shared",
+    linkstatic = 1,
+    visibility = ["//visibility:public"],
+    deps = [
+        "@bzlmodrio-allwpilib//libraries/cpp/drivers:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/fields:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared",
+        "@bzlmodrio-allwpilib//libraries/cpp/wpilibc:shared",
+        "@bzlmodrio-studica//private/cpp/StudicaLib-cpp:shared",
+        "@bzlmodrio-studica//private/cpp/StudicaLib-driver:shared",
+    ],
+)

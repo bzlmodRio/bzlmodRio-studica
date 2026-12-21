@@ -4,22 +4,22 @@
 
 package frc.robot.subsystems;
 
-import com.studica.frc.AHRS;
-import edu.wpi.first.hal.SimDouble;
-import edu.wpi.first.math.geometry.Rotation2d;
-import edu.wpi.first.math.kinematics.DifferentialDriveOdometry;
-import edu.wpi.first.wpilibj.Encoder;
-import edu.wpi.first.wpilibj.RobotBase;
-import edu.wpi.first.wpilibj.RobotController;
-import edu.wpi.first.wpilibj.drive.DifferentialDrive;
-import edu.wpi.first.wpilibj.motorcontrol.MotorController;
-import edu.wpi.first.wpilibj.motorcontrol.PWMVictorSPX;
-import edu.wpi.first.wpilibj.simulation.DifferentialDrivetrainSim;
-import edu.wpi.first.wpilibj.simulation.EncoderSim;
-import edu.wpi.first.wpilibj.simulation.SimDeviceSim;
-import edu.wpi.first.wpilibj.smartdashboard.Field2d;
-import edu.wpi.first.wpilibj.smartdashboard.SmartDashboard;
-import edu.wpi.first.wpilibj2.command.SubsystemBase;
+import com.studica.frc.Navx;
+import org.wpilib.command2.SubsystemBase;
+import org.wpilib.drive.DifferentialDrive;
+import org.wpilib.drivers.motor.PWMVictorSPX;
+import org.wpilib.framework.RobotBase;
+import org.wpilib.hardware.hal.SimDouble;
+import org.wpilib.hardware.motor.MotorController;
+import org.wpilib.hardware.rotation.Encoder;
+import org.wpilib.math.geometry.Rotation2d;
+import org.wpilib.math.kinematics.DifferentialDriveOdometry;
+import org.wpilib.simulation.DifferentialDrivetrainSim;
+import org.wpilib.simulation.EncoderSim;
+import org.wpilib.simulation.SimDeviceSim;
+import org.wpilib.smartdashboard.Field2d;
+import org.wpilib.system.RobotController;
+import org.wpilib.telemetry.Telemetry;
 
 public class DriveTrain extends SubsystemBase {
   private final MotorController m_leftMotor;
@@ -29,16 +29,16 @@ public class DriveTrain extends SubsystemBase {
 
   private final Encoder m_leftEncoder;
   private final Encoder m_rightEncoder;
-  private final AHRS m_gyro;
+  private final Navx m_gyro;
 
   private final DifferentialDriveOdometry m_odometry;
   private final Field2d m_field;
 
   // Sim
-  private SimDouble m_gyroSim;
   private EncoderSim m_leftEncoderSim;
   private EncoderSim m_rightEncoderSim;
   private DifferentialDrivetrainSim m_drivetrainSimulator;
+  private SimDouble m_gyroSim;
 
   public DriveTrain() {
     PWMVictorSPX leftLeader = new PWMVictorSPX(PortMap.kDrivetrainMotorLeftAPort);
@@ -57,37 +57,38 @@ public class DriveTrain extends SubsystemBase {
         new Encoder(PortMap.kDrivetrainEncoderLeftPortA, PortMap.kDrivetrainEncoderLeftPortB);
     m_rightEncoder =
         new Encoder(PortMap.kDrivetrainEncoderRightPortA, PortMap.kDrivetrainEncoderRightPortB);
-    m_gyro = new AHRS(AHRS.NavXComType.kMXP_SPI);
+    m_gyro = new Navx(PortMap.kNavxCanId);
 
-    m_odometry = new DifferentialDriveOdometry(Rotation2d.fromDegrees(m_gyro.getAngle()), 0, 0);
+    m_odometry = new DifferentialDriveOdometry(getRotation(), 0, 0);
     m_field = new Field2d();
 
     m_leftEncoder.setDistancePerPulse((4.0 / 12.0 * Math.PI) / 360.0);
     m_rightEncoder.setDistancePerPulse((4.0 / 12.0 * Math.PI) / 360.0);
 
-    SmartDashboard.putData("Field", m_field);
+    Telemetry.log("Field", m_field);
 
     if (RobotBase.isSimulation()) {
-      SimDeviceSim deviceSim = new SimDeviceSim("navX-Sensor[0]");
-
-      m_gyroSim = deviceSim.getDouble("Yaw");
       m_leftEncoderSim = new EncoderSim(m_leftEncoder);
       m_rightEncoderSim = new EncoderSim(m_rightEncoder);
       m_drivetrainSimulator =
           DifferentialDrivetrainSim.createKitbotSim(
-              DifferentialDrivetrainSim.KitbotMotor.kDualCIMPerSide,
-              DifferentialDrivetrainSim.KitbotGearing.k12p75,
-              DifferentialDrivetrainSim.KitbotWheelSize.kSixInch,
+              DifferentialDrivetrainSim.KitbotMotor.DUAL_CIM_PER_SIDE,
+              DifferentialDrivetrainSim.KitbotGearing.RATIO_12P75,
+              DifferentialDrivetrainSim.KitbotWheelSize.SIX_INCH,
               null);
+
+      for (var device : SimDeviceSim.enumerateDevices("NavX3")) {
+        m_gyroSim = new SimDeviceSim(device.handle).getDouble("Yaw");
+      }
     }
   }
 
   public void log() {
-    SmartDashboard.putNumber("Left Distance", m_leftEncoder.getDistance());
-    SmartDashboard.putNumber("Right Distance", m_rightEncoder.getDistance());
-    SmartDashboard.putNumber("Left Speed", m_leftEncoder.getRate());
-    SmartDashboard.putNumber("Right Speed", m_rightEncoder.getRate());
-    SmartDashboard.putNumber("Gyro", m_gyro.getAngle());
+    Telemetry.log("Left Distance", m_leftEncoder.getDistance());
+    Telemetry.log("Right Distance", m_rightEncoder.getDistance());
+    Telemetry.log("Left Speed", m_leftEncoder.getRate());
+    Telemetry.log("Right Speed", m_rightEncoder.getRate());
+    Telemetry.log("Gyro", getHeading());
   }
 
   public void arcadeDrive(double throttle, double rotation) {
@@ -95,12 +96,16 @@ public class DriveTrain extends SubsystemBase {
   }
 
   public double getHeading() {
-    return m_gyro.getAngle();
+    return getRotation().getRadians();
+  }
+
+  private Rotation2d getRotation() {
+    return m_gyro.getRotation2d().orElse(Rotation2d.ZERO);
   }
 
   /** Reset the robots sensors to the zero states. */
   public void reset() {
-    m_gyro.reset();
+    m_gyro.resetYaw();
     m_leftEncoder.reset();
     m_rightEncoder.reset();
   }
@@ -110,11 +115,8 @@ public class DriveTrain extends SubsystemBase {
   }
 
   void updateOdometry() {
-    m_odometry.update(
-        Rotation2d.fromDegrees(m_gyro.getAngle()),
-        m_leftEncoder.getDistance(),
-        m_rightEncoder.getDistance());
-    m_field.setRobotPose(m_odometry.getPoseMeters());
+    m_odometry.update(getRotation(), m_leftEncoder.getDistance(), m_rightEncoder.getDistance());
+    m_field.setRobotPose(m_odometry.getPose());
   }
 
   @Override
@@ -126,19 +128,21 @@ public class DriveTrain extends SubsystemBase {
   @Override
   public void simulationPeriodic() {
     m_drivetrainSimulator.setInputs(
-        m_leftMotor.get() * RobotController.getInputVoltage(),
-        m_rightMotor.get() * RobotController.getInputVoltage());
+        m_leftMotor.getThrottle() * RobotController.getInputVoltage(),
+        m_rightMotor.getThrottle() * RobotController.getInputVoltage());
     m_drivetrainSimulator.update(0.02);
 
-    m_leftEncoderSim.setDistance(m_drivetrainSimulator.getLeftPositionMeters());
-    m_leftEncoderSim.setRate(m_drivetrainSimulator.getLeftVelocityMetersPerSecond());
-    m_rightEncoderSim.setDistance(m_drivetrainSimulator.getRightPositionMeters());
-    m_rightEncoderSim.setRate(m_drivetrainSimulator.getRightVelocityMetersPerSecond());
-    m_gyroSim.set(-m_drivetrainSimulator.getHeading().getDegrees());
+    m_leftEncoderSim.setDistance(m_drivetrainSimulator.getLeftPosition());
+    m_leftEncoderSim.setRate(m_drivetrainSimulator.getLeftVelocity());
+    m_rightEncoderSim.setDistance(m_drivetrainSimulator.getRightPosition());
+    m_rightEncoderSim.setRate(m_drivetrainSimulator.getRightVelocity());
+    if (m_gyroSim != null) {
+      m_gyroSim.set(-m_drivetrainSimulator.getHeading().getDegrees());
+    }
   }
 
   public void stop() {
-    m_leftMotor.set(0);
-    m_rightMotor.set(0);
+    m_leftMotor.setThrottle(0);
+    m_rightMotor.setThrottle(0);
   }
 }

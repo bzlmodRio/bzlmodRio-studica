@@ -1,9 +1,9 @@
 alias(
-    name = "robot.sim",
-    actual = "//robot-java/src/main/java/frc/robot:robot.sim",
+    name = "robot",
+    actual = "//robot-java/src/main/java/frc/robot",
 )
 
 alias(
-    name = "robot.deploy",
-    actual = "//robot-java/src/main/java/frc/robot:robot.deploy",
+    name = "robot.sim",
+    actual = "//robot-java/src/main/java/frc/robot:robot.sim",
 )

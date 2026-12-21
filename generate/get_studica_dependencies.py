@@ -9,9 +9,8 @@ def get_studica_dependencies(
     use_local_allwpilib=False,
     use_local_opencv=False,
     use_local_ni=False,
-    allwpilib_version_override="2026.1.1",
-    opencv_version_override="2025.4.10.0-3.bcr3",
-    ni_version_override="2026.1.0",
+    allwpilib_version_override="2027.0.0-alpha-8.bcr1",
+    opencv_version_override="2027.4.13.0-4",
 ):
     SCRIPT_DIR = os.path.dirname(os.path.realpath(__file__))
 
@@ -20,7 +19,6 @@ def get_studica_dependencies(
             use_local_opencv=use_local_opencv,
             use_local_ni=use_local_ni,
             opencv_version_override=opencv_version_override,
-            ni_version_override=ni_version_override,
         ),
         use_local_version=use_local_allwpilib,
         local_rel_folder="../../libraries/bzlmodRio-allwpilib",
@@ -34,19 +32,21 @@ def get_studica_dependencies(
         fail_on_hash_miss=False,
         has_static_libraries=True,
         install_name_lookup={
-            "Studica-driver": dict(
-                artifact_install_name="StudicaDriver",
+            "StudicaLib-driver": dict(
+                artifact_install_name="StudicaLibDriver",
                 deps=[
                     allwpilib_dependency.container.get_cc_dependency("hal-cpp"),
                     allwpilib_dependency.container.get_cc_dependency("wpimath-cpp"),
                     allwpilib_dependency.container.get_cc_dependency("wpinet-cpp"),
                 ],
             ),
-            "Studica-cpp": dict(
-                artifact_install_name="Studica",
+            "StudicaLib-cpp": dict(
+                artifact_install_name="StudicaLib",
                 deps=[
-                    allwpilib_dependency.container.get_cc_dependency("wpiutil-cpp"),
-                    allwpilib_dependency.container.get_cc_dependency("ntcore-cpp"),
+                    "StudicaLib-driver",
+                    allwpilib_dependency.container.get_cc_dependency("wpilibc-cpp"),
+                    allwpilib_dependency.container.get_cc_dependency("drivers-cpp"),
+                    allwpilib_dependency.container.get_cc_dependency("fields-cpp"),
                 ],
             ),
         },
@@ -54,32 +54,42 @@ def get_studica_dependencies(
     group.add_module_dependency(allwpilib_dependency)
 
     group.add_cc_meta_dependency(
-        "studica-driver",
+        "studicalib-driver",
         deps=[
-            "Studica-driver",
+            "StudicaLib-driver",
             "hal-cpp",
             "wpimath-cpp",
             "wpinet-cpp",
+            "mrclib-cpp",
         ],
         platform_deps={},
+        jni_deps={
+            "//conditions:default": [
+                "StudicaLib-driver",
+                "mrclib-cpp",
+            ]
+        },
     )
 
     group.add_cc_meta_dependency(
-        "studica-cpp",
+        "studicalib-cpp",
         deps=[
-            "Studica-cpp",
-            "Studica-driver",
+            "StudicaLib-cpp",
+            "StudicaLib-driver",
             "wpilibc-cpp",
+            "drivers-cpp",
+            "fields-cpp",
+            "mrclib-cpp",
         ],
         platform_deps={},
     )
 
     group.add_java_meta_dependency(
-        "studica-java",
+        "studicalib-java",
         group_id=f"com_studica_frc",
         deps=[
             "wpilibj-java",
-            "studica-driver",
+            "studicalib-driver",
         ],
     )
 

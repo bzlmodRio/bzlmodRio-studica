@@ -40,6 +40,8 @@ def main():
         group,
         mandatory_dependencies=mandatory_dependencies,
         include_windows_arm_compiler=False,
+        include_linuxarm32_compiler=False,
+        include_linuxarm64_compiler=True,
     )
     generate_meta_deps(output_dir, group, force_tests=args.force_tests)
 
@@ -48,22 +50,18 @@ def main():
 
 def manual_cleanup(repo_dir):
     manual_cleanup_helper(
-        os.path.join(repo_dir, "libraries", "cpp", "studica-cpp", "BUILD.bazel"),
+        os.path.join(repo_dir, "libraries", "cpp", "studicalib-cpp", "BUILD.bazel"),
         lambda x: x.replace(
             "@bzlmodrio-studica//libraries", "@bzlmodrio-studica//private"
         ),
     )
     manual_cleanup_helper(
-        os.path.join(repo_dir, "libraries", "cpp", "studica-driver", "BUILD.bazel"),
+        os.path.join(repo_dir, "libraries", "cpp", "studicalib-driver", "BUILD.bazel"),
         lambda x: x.replace(
             "@bzlmodrio-studica//libraries", "@bzlmodrio-studica//private"
-        ),
-    )
-    manual_cleanup_helper(
-        os.path.join(repo_dir, "libraries", "java", "studica-java", "BUILD.bazel"),
-        lambda x: x.replace(
-            "@bzlmodrio-studica//libraries/cpp/studica-driver:jni",
-            "@bzlmodrio-studica//private/cpp/Studica-driver:shared",
+        ).replace(
+            "@bzlmodrio-allwpilib//libraries/cpp/mrclib:jni",
+            "@bzlmodrio-allwpilib//libraries/cpp/mrclib:shared",
         ),
     )
 
